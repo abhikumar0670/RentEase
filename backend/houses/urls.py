@@ -1,6 +1,11 @@
-from django.urls import path
-from . import views
+from django.urls import path, include
+from rest_framework.routers import DefaultRouter
+from .views import HouseViewSet
+
+# Create a router and register the HouseViewSet
+router = DefaultRouter()
+router.register(r'houses', HouseViewSet, basename='house')
 
 urlpatterns = [
-    # Houses URLs will be added here
+    path('', include(router.urls)),
 ]
